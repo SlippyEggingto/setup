@@ -24,7 +24,8 @@ seed_color = list(result.keys())[0]
 scheme = SchemeTonalSpot(
     Hct.from_int(seed_color),
     dark,
-    0.0
+    0.0,
+    spec_version="2021"
 )
 
 def get_hex_from_rgba(rgba):
@@ -62,6 +63,8 @@ with ExitStack() as stack:
     css_root_bright = ":root {\n"
 
     for color_attr in vars(MaterialDynamicColors).keys():
+        if "_" in color_attr: # or "Low" in color_attr or "High" in color_attr or "neutral" in color_attr:
+            continue
         color_name = getattr(MaterialDynamicColors, color_attr)
 
         if hasattr(color_name, "get_hct"):

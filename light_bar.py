@@ -47,6 +47,8 @@ with ExitStack() as stack:
     files = {key: stack.enter_context(open(path, "w")) for key, path in file_paths.items()}
 
     for color_attr in vars(MaterialDynamicColors).keys():
+        if "_" in color_attr: # or "Low" in color_attr or "High" in color_attr or "neutral" in color_attr:
+            continue
         color_name = getattr(MaterialDynamicColors, color_attr)
 
         if hasattr(color_name, "get_hct"):
